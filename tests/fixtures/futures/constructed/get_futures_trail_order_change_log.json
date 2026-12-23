@@ -1,0 +1,27 @@
+{
+  "code": 0,
+  "message": "ok",
+  "data": {
+    "change_log": [
+      {
+        "updated_at": "1761314100",
+        "amount": "-2",
+        "is_gte": true,
+        "activation_price": "61000",
+        "price_type": 3,
+        "price_offset": "0.5%",
+        "is_create": true
+      },
+      {
+        "updated_at": "1761314300",
+        "amount": "-3",
+        "is_gte": false,
+        "activation_price": "62000",
+        "price_type": 1,
+        "price_offset": "1%",
+        "is_create": false
+      }
+    ]
+  },
+  "timestamp": 1761314400000
+}

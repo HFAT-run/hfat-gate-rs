@@ -1,0 +1,43 @@
+[
+  {
+    "id": "12345678902",
+    "text": "api",
+    "create_time": "1761300100",
+    "update_time": "1761300100",
+    "create_time_ms": 1761300100789,
+    "update_time_ms": 1761300100790,
+    "status": "closed",
+    "currency_pair": "BTC_USDT",
+    "type": "market",
+    "account": "unified",
+    "side": "sell",
+    "amount": "0.001",
+    "price": "0.0",
+    "time_in_force": "ioc",
+    "left": "0",
+    "filled_amount": "0.001",
+    "filled_total": "64.9",
+    "avg_deal_price": "64900",
+    "fee": "0.0649",
+    "fee_currency": "USDT",
+    "stp_id": 0,
+    "stp_act": "-",
+    "finish_as": "unified_check_failed"
+  },
+  {
+    "id": "12345678903",
+    "create_time": "1761300200",
+    "create_time_ms": 1761300200000,
+    "status": "cancelled",
+    "currency_pair": "BTC_USDT",
+    "type": "limit",
+    "account": "spot",
+    "side": "buy",
+    "amount": "0.001",
+    "price": "60000",
+    "time_in_force": "poc",
+    "left": "0.001",
+    "filled_amount": "0",
+    "finish_as": "unknown"
+  }
+]

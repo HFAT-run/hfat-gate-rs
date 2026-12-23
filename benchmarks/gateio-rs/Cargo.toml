@@ -1,0 +1,10 @@
+[package]
+name = "bench-gateio-rs"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+bench-harness = { path = "../harness" }
+gateio-rs = "=0.1.0"
+serde_json = "1"

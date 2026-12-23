@@ -1,0 +1,59 @@
+{
+  "batch_id": "",
+  "broker": "",
+  "create_time": 1761314100,
+  "direction": "",
+  "filled_size": "0",
+  "finish_time": 0,
+  "id": 1432329,
+  "id_string": "1432329",
+  "in_dual_mode": true,
+  "initial": {
+    "amount": "-0.5",
+    "auto_size": "",
+    "contract": "BTC_USDT",
+    "iceberg": 0,
+    "iceberg_amount": "0",
+    "is_close": false,
+    "is_reduce_only": true,
+    "price": "60100",
+    "size": 0,
+    "text": "api",
+    "tif": "gtc"
+  },
+  "is_stop_order": false,
+  "me_order_id": 0,
+  "me_order_id_string": "",
+  "mmr_trigger": {
+    "mmr": "",
+    "rate": "",
+    "trigger_mark_price": ""
+  },
+  "order_type": "plan-close-long-position",
+  "parent_id": 0,
+  "parent_id_string": "",
+  "pos_margin_mode": "",
+  "position_mode": "",
+  "reason": "",
+  "reason_type": "",
+  "status": "open",
+  "stop_loss_price": "",
+  "stop_profit_price": "",
+  "stop_trigger": {
+    "order_price": "",
+    "rule": 0,
+    "trigger_price": ""
+  },
+  "trade_id": 0,
+  "trade_id_string": "",
+  "trigger": {
+    "bbo": "",
+    "expiration": 86400,
+    "price": "60000",
+    "price_type": 1,
+    "rule": 1,
+    "strategy_type": 0
+  },
+  "trigger_time": 0,
+  "user": 1234
+}

@@ -1,0 +1,15 @@
+{
+  "user": 10000001,
+  "currency": "USDT",
+  "total": "1250.5",
+  "available": "1100.25",
+  "unrealised_pnl": "0",
+  "order_margin": "0",
+  "position_margin": "0",
+  "in_dual_mode": true,
+  "position_mode": "dual_plus",
+  "enable_dual_plus": true,
+  "enable_tiered_mm": true,
+  "enable_credit": false,
+  "margin_mode": 0
+}

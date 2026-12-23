@@ -1,0 +1,32 @@
+{
+  "state": 2,
+  "mode": 2,
+  "name": "constructed-key",
+  "currency_pairs": [
+    "BTC_USDT"
+  ],
+  "user_id": 4242,
+  "ip_whitelist": [
+    "203.0.113.7"
+  ],
+  "perms": [
+    {
+      "name": "wallet",
+      "read_only": true
+    },
+    {
+      "name": "futures",
+      "read_only": false
+    },
+    {
+      "name": "rebate",
+      "read_only": true
+    }
+  ],
+  "key": {
+    "mode": 2
+  },
+  "created_at": "1753030001",
+  "updated_at": "1753030002",
+  "last_access": "1753030003"
+}

@@ -1,0 +1,24 @@
+[
+  {
+    "currency_pair": "BTC_USDT",
+    "account_type": "mmr",
+    "leverage": "10",
+    "locked": false,
+    "risk": "1.25",
+    "mmr": "0.0732",
+    "base": {
+      "currency": "BTC",
+      "available": "0.105",
+      "locked": "0.005",
+      "borrowed": "0.1",
+      "interest": "0.000012"
+    },
+    "quote": {
+      "currency": "USDT",
+      "available": "1520.75",
+      "locked": "0",
+      "borrowed": "0",
+      "interest": "0"
+    }
+  }
+]

@@ -1,0 +1,71 @@
+[package]
+name = "hfat-gate"
+description = "Rust client for the Gate (Gate.io) REST API v4: typed spot and futures endpoints, Decimal amounts, HMAC-SHA512 signing, and errors that say whether an order may have executed."
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+license = "MIT OR Apache-2.0"
+publish = ["crates-io"]
+repository = "https://github.com/HFAT-run/hfat-gate-rs"
+readme = "README.md"
+keywords = ["gateio", "gate", "exchange", "trading", "crypto"]
+categories = [
+    "api-bindings",
+    "asynchronous",
+    "finance",
+    "cryptography::cryptocurrencies",
+]
+
+[package.metadata.docs.rs]
+all-features = true
+
+[features]
+default = ["reqwest", "hmac", "spot"]
+reqwest = ["hfat-core/reqwest"]
+reqwest-no-provider = ["hfat-core/reqwest-no-provider"]
+hmac = ["hfat-core/hmac"]
+spot = []
+futures = []
+wallet = []
+unified = []
+margin = []
+account = []
+rebate = []
+deny-unknown-fields = []
+
+[dependencies]
+hfat-core = { version = "0.1.0", default-features = false }
+rust_decimal = "1.43.0"
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.151"
+
+[dev-dependencies]
+serde_path_to_error = "0.1.20"
+tokio = { version = "1.53.2", features = ["macros", "rt-multi-thread", "time"] }
+
+[[example]]
+name = "spot_price"
+required-features = ["reqwest", "spot"]
+
+[[example]]
+name = "spot_balance"
+required-features = ["reqwest", "hmac", "spot"]
+
+[[example]]
+name = "spot_limit_order"
+required-features = ["reqwest", "hmac", "spot"]
+
+[[example]]
+name = "spot_cancel_order"
+required-features = ["reqwest", "hmac", "spot"]
+
+[[example]]
+name = "spot_order_status"
+required-features = ["reqwest", "hmac", "spot"]
+
+[lints.rust]
+missing_docs = "warn"
+unsafe_code = "forbid"
+
+[lints.clippy]
+pedantic = { level = "warn", priority = -1 }

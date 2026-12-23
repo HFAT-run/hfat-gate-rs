@@ -1,0 +1,13 @@
+{
+  "user": 10000001,
+  "contract": "BTC_USD",
+  "size": "-9440",
+  "leverage": "30",
+  "cross_leverage_limit": "0",
+  "lever": "30",
+  "mode": "single",
+  "pos_margin_mode": "isolated",
+  "entry_price": "67950.5",
+  "liq_price": "70100",
+  "adl_ranking": 3
+}

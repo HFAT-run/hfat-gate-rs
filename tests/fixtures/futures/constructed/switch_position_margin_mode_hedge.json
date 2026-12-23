@@ -1,0 +1,22 @@
+[
+  {
+    "user": 10000001,
+    "contract": "BTC_USDT",
+    "size": "5",
+    "leverage": "0",
+    "cross_leverage_limit": "25",
+    "lever": "25",
+    "mode": "dual_long",
+    "pos_margin_mode": "cross"
+  },
+  {
+    "user": 10000001,
+    "contract": "BTC_USDT",
+    "size": "-2",
+    "leverage": "0",
+    "cross_leverage_limit": "25",
+    "lever": "25",
+    "mode": "dual_short",
+    "pos_margin_mode": "cross"
+  }
+]

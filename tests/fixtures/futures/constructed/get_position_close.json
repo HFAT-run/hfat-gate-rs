@@ -1,0 +1,23 @@
+[
+  {
+    "time": 1761200000.5,
+    "time_us": 1761200000123456,
+    "contract": "BTC_USDT",
+    "side": "long",
+    "pnl": "12.5",
+    "pnl_pnl": "13.1",
+    "pnl_fund": "-0.2",
+    "pnl_fee": "-0.4",
+    "pnl_dividend": "0.05",
+    "text": "web",
+    "max_size": "100",
+    "accum_size": "100",
+    "first_open_time": 1761100000,
+    "long_price": "70000",
+    "short_price": "70131",
+    "leverage": "10",
+    "voucher_id": 0,
+    "margin_mode": "cross",
+    "lever": "12"
+  }
+]

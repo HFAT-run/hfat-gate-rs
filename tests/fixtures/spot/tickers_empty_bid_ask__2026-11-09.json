@@ -1,0 +1,24 @@
+[
+  {
+    "currency_pair": "BTC_USDT",
+    "last": "74785.8",
+    "lowest_ask": "74785.8",
+    "highest_bid": "74785.7",
+    "change_percentage": "-1.57",
+    "base_volume": "11420.7317877492",
+    "quote_volume": "853359585.56296905504",
+    "high_24h": "76199.9",
+    "low_24h": "73550"
+  },
+  {
+    "currency_pair": "VELODROME_USDT",
+    "last": "0.02625",
+    "lowest_ask": "",
+    "highest_bid": "",
+    "change_percentage": "0",
+    "base_volume": "0",
+    "quote_volume": "0",
+    "high_24h": "0",
+    "low_24h": "0"
+  }
+]

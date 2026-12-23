@@ -1,0 +1,7 @@
+{
+  "BTC_USD": {
+    "taker_fee": "0.00075",
+    "maker_fee": "-0.0001",
+    "rpi_maker_fee": "-0.00005"
+  }
+}

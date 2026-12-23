@@ -1,0 +1,10 @@
+[package]
+name = "bench-hfat-gate"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+bench-harness = { path = "../harness" }
+hfat-gate = { path = "../..", features = ["futures"] }
+tokio = { version = "1", features = ["rt", "net", "time"] }

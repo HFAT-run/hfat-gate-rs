@@ -1,0 +1,24 @@
+{
+  "total": {
+    "amount": "1520.75",
+    "currency": "USDT",
+    "unrealised_pnl": "-3.25",
+    "borrowed": "0"
+  },
+  "details": {
+    "spot": {
+      "amount": "1270.9975",
+      "currency": "USDT"
+    },
+    "futures": {
+      "amount": "249.7525",
+      "currency": "USDT",
+      "unrealised_pnl": "-3.25"
+    },
+    "margin": {
+      "amount": "0",
+      "currency": "USDT",
+      "borrowed": "0"
+    }
+  }
+}

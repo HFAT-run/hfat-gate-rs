@@ -1,0 +1,16 @@
+{
+  "user_id": 10000001,
+  "ip_whitelist": [
+    "127.0.0.1"
+  ],
+  "currency_pairs": [],
+  "key": {
+    "mode": 1
+  },
+  "tier": 0,
+  "tier_expire_time": "1798761600",
+  "copy_trading_role": 0,
+  "spot_copy_trading_role": 0,
+  "is_v3_engine_user": false,
+  "uta_type": "3.0"
+}

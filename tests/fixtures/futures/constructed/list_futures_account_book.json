@@ -1,0 +1,14 @@
+[
+  {
+    "time": 1761300000.5,
+    "change": "-0.25",
+    "balance": "100.5",
+    "text": "BTC_USDT:6086261",
+    "type": "fee",
+    "contract": "BTC_USDT",
+    "trade_id": "6086261",
+    "id": "5000001",
+    "update_id": "42",
+    "biz_info": "-"
+  }
+]

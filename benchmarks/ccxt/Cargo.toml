@@ -1,0 +1,10 @@
+[package]
+name = "bench-ccxt"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+bench-harness = { path = "../harness" }
+ccxt = { version = "=4.5.98", default-features = false, features = ["gate"] }
+tokio = { version = "1", features = ["rt", "net", "time"] }

@@ -1,0 +1,17 @@
+[
+  {
+    "trade_id": "121234231",
+    "create_time": 1761100000.123,
+    "contract": "BTC_USD",
+    "order_id": "21893289839",
+    "size": "3",
+    "close_size": "0",
+    "price": "70000",
+    "role": "maker",
+    "text": "t-123456",
+    "fee": "-0.0001",
+    "point_fee": "0",
+    "biz_info": "-",
+    "amend_text": "-"
+  }
+]

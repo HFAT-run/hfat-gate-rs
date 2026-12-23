@@ -1,0 +1,27 @@
+{
+  "trigger": {
+    "price": "58000",
+    "rule": "<=",
+    "expiration": 86400
+  },
+  "put": {
+    "type": "market",
+    "side": "sell",
+    "price": "57900",
+    "amount": "0.001",
+    "account": "unified",
+    "time_in_force": "ioc",
+    "auto_borrow": false,
+    "auto_repay": true,
+    "text": "api",
+    "use_earn": false
+  },
+  "id": 1283294,
+  "user": 1234,
+  "market": "BTC_USDT",
+  "ctime": 1761310000,
+  "ftime": 1761313000,
+  "fired_order_id": 12345678902,
+  "status": "canceled",
+  "reason": ""
+}

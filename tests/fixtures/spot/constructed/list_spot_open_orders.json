@@ -1,0 +1,29 @@
+[
+  {
+    "currency_pair": "BTC_USDT",
+    "total": 1,
+    "orders": [
+      {
+        "id": "12345678904",
+        "text": "t-resting",
+        "create_time": "1761300300",
+        "update_time": "1761300300",
+        "create_time_ms": 1761300300100,
+        "update_time_ms": 1761300300100,
+        "status": "open",
+        "currency_pair": "BTC_USDT",
+        "type": "limit",
+        "account": "spot",
+        "side": "buy",
+        "amount": "0.003",
+        "price": "61000",
+        "time_in_force": "gtc",
+        "left": "0.003",
+        "filled_amount": "0",
+        "filled_total": "0",
+        "fee": "0",
+        "fee_currency": "BTC"
+      }
+    ]
+  }
+]

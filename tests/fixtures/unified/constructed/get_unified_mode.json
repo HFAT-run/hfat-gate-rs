@@ -1,0 +1,9 @@
+{
+  "mode": "single_currency",
+  "settings": {
+    "usdt_futures": true,
+    "spot_hedge": false,
+    "use_funding": false,
+    "options": false
+  }
+}
