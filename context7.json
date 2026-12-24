@@ -1,0 +1,18 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "description": "Rust client for the Gate (Gate.io) REST API v4: typed spot and futures endpoints, Decimal amounts, HMAC-SHA512 signing, and errors that say whether an order may have executed.",
+  "excludeFiles": [
+    "CHANGELOG.md",
+    "SECURITY.md"
+  ],
+  "excludeFolders": [
+    "benchmarks"
+  ],
+  "projectTitle": "hfat-gate: Rust client for the Gate REST API v4",
+  "rules": [
+    "Call sync_clock before the first signed call.",
+    "Read Error::outcome() before you send a request again.",
+    "Set text on an order, and query the order by it after an Unknown or SucceededUnreadable outcome before you send the order again.",
+    "Put retries, rate limiting and host switching in your own Transport."
+  ]
+}
