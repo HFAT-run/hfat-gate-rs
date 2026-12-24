@@ -32,7 +32,7 @@ hfat_core::unknown_token_enum! {
         /// Vendor page: <https://www.gate.com/docs/developers/apiv4/en/#label-list>
         ServerError = "SERVER_ERROR",
         /// Gate's label list describes `INTERNAL_SERVER_ERROR` as "Operation failed, please try
-        /// again later. (same as SERVER_ERROR)".
+        /// again later. (same as `SERVER_ERROR`)".
         ///
         /// Vendor page: <https://www.gate.com/docs/developers/apiv4/en/#label-list>
         InternalServerError = "INTERNAL_SERVER_ERROR",
@@ -194,7 +194,7 @@ hfat_core::unknown_token_enum! {
         ///
         /// Vendor page: <https://www.gate.com/docs/developers/apiv4/en/#label-list>
         OrderExists = "ORDER_EXISTS",
-        /// Gate's label list describes `INVALID_CLIENT_ORDER_ID` as "The client_order_id is
+        /// Gate's label list describes `INVALID_CLIENT_ORDER_ID` as "The `client_order_id` is
         /// invalid".
         ///
         /// Vendor page: <https://www.gate.com/docs/developers/apiv4/en/#label-list>
@@ -591,7 +591,7 @@ hfat_core::unknown_token_enum! {
         ///
         /// Vendor page: <https://www.gate.com/docs/developers/apiv4/en/#label-list>
         UserPendingOrders = "USER_PENDING_ORDERS",
-        /// Gate's label list describes `MODE_SET` as "already set portfolio_margin mode".
+        /// Gate's label list describes `MODE_SET` as "already set `portfolio_margin` mode".
         ///
         /// Vendor page: <https://www.gate.com/docs/developers/apiv4/en/#label-list>
         ModeSet = "MODE_SET",
@@ -689,16 +689,16 @@ hfat_core::unknown_token_enum! {
         /// Vendor page: <https://www.gate.com/docs/developers/apiv4/en/#label-list>
         ConvertPreviewNotMatch = "CONVERT_PREVIEW_NOT_MATCH",
         /// Gate's section on RPI liquidity access describes `RPI_TAKER_ACCESS_NOT_SUPPORTED` as
-        /// "GTC orders do not support rpi_taker_access", and also gives it the message "order type
-        /// does not support rpi_taker_access". For spot REST, Gate gives the same condition the
-        /// label `INVALID_PARAM_VALUE`.
+        /// "GTC orders do not support `rpi_taker_access`", and also gives it the message "order
+        /// type does not support `rpi_taker_access`". For spot REST, Gate gives the same condition
+        /// the label `INVALID_PARAM_VALUE`.
         ///
         /// Vendor pages: <https://www.gate.com/docs/developers/apiv4/en/#rpi-liquidity-access-speed-bump>,
         /// <https://www.gate.com/docs/developers/apiv4/ws/en/#rpi-liquidity-access-speed-bump> and
         /// <https://www.gate.com/docs/developers/futures/ws/en/#rpi-liquidity-access-speed-bump>
         RpiTakerAccessNotSupported = "RPI_TAKER_ACCESS_NOT_SUPPORTED",
         /// Gate's WebSocket section on RPI liquidity access describes `INVALID_PARAM` as "invalid
-        /// rpi_taker_access", for a value that is not a boolean.
+        /// `rpi_taker_access`", for a value that is not a boolean.
         ///
         /// Vendor pages: <https://www.gate.com/docs/developers/apiv4/ws/en/#rpi-liquidity-access-speed-bump>
         /// and <https://www.gate.com/docs/developers/futures/ws/en/#rpi-liquidity-access-speed-bump>
