@@ -55,6 +55,8 @@ mod test_support;
 pub mod unified;
 #[cfg(feature = "wallet")]
 pub mod wallet;
+#[cfg(all(feature = "ws", any(feature = "spot", feature = "futures")))]
+pub mod websocket;
 #[cfg(feature = "spot")]
 mod wire;
 

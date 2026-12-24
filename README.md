@@ -4,7 +4,7 @@
 
 Rust client for the Gate (Gate.io) REST API v4: typed spot and futures endpoints, Decimal amounts, HMAC-SHA512 signing, and errors that say whether an order may have executed.
 
-`hfat-gate` is unofficial: it is not made, endorsed or approved by [Gate](https://www.gate.com). It covers 69 REST routes: the spot market, the futures market settled in USDT and in BTC, and the wallet, unified account, margin, account and rebate sections. It has no WebSocket.
+`hfat-gate` is unofficial: it is not made, endorsed or approved by [Gate](https://www.gate.com). It covers 69 REST routes: the spot market, the futures market settled in USDT and in BTC, and the wallet, unified account, margin, account and rebate sections. Behind the feature `ws` it also reads the WebSocket of the spot market and of the futures market: 18 spot channels and 23 futures channels, public and private.
 
 ## Why this crate
 
@@ -12,6 +12,7 @@ Rust client for the Gate (Gate.io) REST API v4: typed spot and futures endpoints
 - **Amounts are `Decimal`.** No price, size, fee or balance in the public types is an `f64`.
 - **Every error label that Gate documents is a variant of `Label`.** A label that is newer than the crate stays readable as `Label::Unknown(text)`.
 - **A retry is signed again.** A transport that retries gets a request with a fresh timestamp and a fresh signature for each attempt.
+- **A missing order book message is reported.** A `ContinuityCheck` compares the sequence numbers of the WebSocket messages and says when the book you keep is no longer right.
 - **No OpenSSL and no `unsafe`.** TLS is rustls, and the crate declares `#![forbid(unsafe_code)]`.
 - **It is checked against Gate.** Every route is compared with Gate's API documentation, the public answers are decoded live, and each feature is tested alone. The section "How it is checked" gives the details. HFAT runs this crate in its own production trading system.
 
@@ -20,12 +21,13 @@ Rust client for the Gate (Gate.io) REST API v4: typed spot and futures endpoints
 Choose it when:
 
 - you read market data, balances, orders or positions of Gate's spot or futures market over REST, or place orders there.
+- you read Gate's WebSocket channels and keep the order book, the reconnect and the resubscribe in your own code.
 - you must know what happened to an order after a timeout or a broken connection.
 - you want to decide yourself how to retry, how to limit the rate and which HTTP client to use. All three belong in the `Transport` that you pass.
 
 Choose something else when:
 
-- you need WebSocket streams. This crate has none. The comparison below names the crates that have them.
+- you want a finished order book, a connection that reconnects by itself, or order entry over WebSocket. This crate has none of the three.
 - you want one API for many exchanges. `ccxt` is the better choice there.
 - you call only the spot market and want the JSON text of an answer, to parse it yourself. `gateio-rs` returns the text, and it is faster there, as the section Speed shows.
 - you need a route that is not listed under Endpoints, for example a withdrawal, a transfer, the change of an open order, a batch of orders, options or delivery futures.
@@ -112,10 +114,12 @@ Call `sync_clock` again from time to time. A clock that has drifted draws the la
 
 ## Examples
 
-[`examples/`](https://github.com/HFAT-run/hfat-gate-rs/tree/main/examples) holds one complete program for each common task. Each file says at its top what it does. Run one with `cargo run --example <name>`. A program that signs a request reads the API key from the text file `gate_api_key.txt` and the secret from the text file `gate_api_secret.txt`, both in the current directory.
+[`examples/`](https://github.com/HFAT-run/hfat-gate-rs/tree/main/examples) holds one complete program for each common task. Each file says at its top what it does. Run one with `cargo run --example <name>`, `futures_limit_order` with `--features futures` too, and `futures_book_stream` with `--features futures,ws,hfat-core/ws-tungstenite` too. A program that signs a request reads the API key from the text file `gate_api_key.txt` and the secret from the text file `gate_api_secret.txt`, both in the current directory.
 
 | Example | What it does | Needs |
 |---|---|---|
+| `futures_book_stream` | Follows the order book of a USDT futures contract over the WebSocket, prints each change, and connects again after a lost connection or a missing message. | nothing |
+| `futures_limit_order` | Places a limit buy of a USDT futures contract 2 percent below the mark price, in the smallest size, and says what is known about it when the call fails. It places a real order with real money and leaves it open. | an HMAC key that trades futures |
 | `spot_price` | Reads the last price, the best bid and the best ask of a spot pair. | nothing |
 | `spot_balance` | Reads the balances of the spot account. | an HMAC key that reads spot |
 | `spot_limit_order` | Places a spot limit order 10 percent below the last price, and says what is known about it when the call fails. It places a real order with real money and leaves it open. | an HMAC key that trades spot |
@@ -124,11 +128,145 @@ Call `sync_clock` again from time to time. A clock that has drifted draws the la
 
 The checks of this repository compile every example and run none of them.
 
+## WebSocket
+
+The feature `ws` adds the WebSocket of the spot market beside the feature `spot`, and the one of the futures market, `usdt` and `btc`, beside `futures`. It is not a default feature. The layer has two parts:
+
+- **The protocol**, in this crate: `spot::ws::SpotWebSocket` and `futures::ws::FuturesWebSocket` build the handshake and the requests, and read each message into a typed event. They own no socket, so a program with a socket of its own uses them alone.
+- **The connection**, in `hfat-core`: `hfat_core::ws::Connection` sends the requests through a socket and returns the events. The feature `ws-tungstenite` of `hfat-core` holds a connector on `tokio-tungstenite` and `rustls`, and you can write your own.
+
+```sh
+cargo add hfat-gate --features futures,ws
+cargo add hfat-core --features ws-tungstenite
+cargo add tokio --features macros,rt-multi-thread,time
+```
+
+Gate closes a quiet connection, although it publishes no timeout. On 2026-12-24 both WebSocket hosts closed a connection about 61 seconds after the last message, with no close frame and no ping frame before it. A connection that received pushes stayed open. So a program sends a ping, with `Connection::ping`, when its connection has been quiet for some time under 60 seconds. `Protocol::idle_limit` returns the 60 seconds.
+
+This program follows the order book of `BTC_USDT`, says when a message is missing and then connects again. It needs no key:
+
+```rust,no_run
+use std::time::Duration;
+
+use hfat_gate::futures::Settle;
+use hfat_gate::futures::ws::{Data, FuturesWebSocket, ObuLevel, Subscription};
+use hfat_gate::hfat_core::ws::{
+    Connection, Continuity, ContinuityCheck, Event, TungsteniteConnector,
+};
+use tokio::time::{sleep, timeout};
+
+#[tokio::main]
+async fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let connector = TungsteniteConnector::new()?;
+    let gate = FuturesWebSocket::new(Settle::Usdt);
+    loop {
+        if let Err(error) = follow(&connector, gate.clone()).await {
+            eprintln!("{error}");
+        }
+        // Nothing connects again by itself. The next connection starts the book over.
+        sleep(Duration::from_secs(1)).await;
+    }
+}
+
+async fn follow(
+    connector: &TungsteniteConnector,
+    gate: FuturesWebSocket,
+) -> Result<(), Box<dyn std::error::Error>> {
+    let limit = Duration::from_secs(10);
+    let mut connection = timeout(limit, Connection::open(connector, gate)).await??;
+    let book = Subscription::obu(["BTC_USDT"], ObuLevel::Level50);
+    connection.subscribe(&[book]).await?;
+
+    let mut check = ContinuityCheck::new();
+    let mut is_ping_unanswered = false;
+    loop {
+        // `next` also answers the ping frames of Gate, so call it all the time.
+        let Ok(event) = timeout(limit, connection.next()).await else {
+            if is_ping_unanswered {
+                return Err("no answer to a ping".into());
+            }
+            // Gate closes a connection that stays quiet.
+            connection.ping().await?;
+            is_ping_unanswered = true;
+            continue;
+        };
+        is_ping_unanswered = false;
+        match event? {
+            Event::Data(Data::Obu(push)) => match check.check(push.result.sequence_link()) {
+                Continuity::Snapshot => println!("whole book, id {}", push.result.last_update_id),
+                Continuity::Chained => println!("change, id {}", push.result.last_update_id),
+                other => return Err(format!("the book is lost: {other:?}").into()),
+            },
+            Event::Refused(refusal) => return Err(format!("refused: {refusal:?}").into()),
+            _ => {}
+        }
+    }
+}
+```
+
+The example `futures_book_stream` does the same, prints each level and waits longer after each failed attempt.
+
+A private channel needs the API key on the protocol value. Gate has no login for the connection, so the crate signs each private subscription. A futures channel also takes the id of the account, which `Account::get_account_detail` returns (feature `account`), except `position_adl_rank`. Share the `SyncedClock` that `sync_clock` of the REST client keeps, because the signature covers the time of the request. The elements of a list push stand alone, and one that cannot be read is an `Err` at its place:
+
+```rust
+use std::sync::Arc;
+
+use hfat_gate::futures::Settle;
+use hfat_gate::futures::ws::{Data, Event, FuturesWebSocket, Subscription};
+use hfat_gate::hfat_core::{Credentials, SyncedClock};
+
+fn order_channel(
+    api_key: String,
+    secret: String,
+    clock: Arc<SyncedClock>,
+    user_id: u64,
+) -> (FuturesWebSocket, Subscription) {
+    let gate = FuturesWebSocket::new(Settle::Usdt)
+        .with_credentials(Credentials::hmac_sha512(api_key, secret))
+        .with_clock(clock);
+    (gate, Subscription::orders(user_id, "!all"))
+}
+
+fn print_orders(event: Event) {
+    if let Event::Data(Data::Orders(push)) = event {
+        for order in push.result.iter() {
+            match order {
+                Ok(order) => println!("{order:?}"),
+                Err(element) => eprintln!("{element}"),
+            }
+        }
+    }
+}
+```
+
+| Market | Public channels | Private channels |
+|---|---|---|
+| spot, 18 | `spot.order_book`, `spot.order_book_update`, `spot.book_ticker`, `spot.obu`, `spot.tickers`, `spot.trades`, `spot.trades_v2`, `spot.candlesticks` | `spot.orders`, `spot.orders_v2`, `spot.usertrades`, `spot.usertrades_v2`, `spot.balances`, `spot.margin_balances`, `spot.funding_balances`, `spot.cross_balances`, `spot.cross_loan`, `spot.priceorders` |
+| futures, 23 | `futures.order_book`, `futures.order_book_update`, `futures.book_ticker`, `futures.obu`, `futures.rpi_order_book`, `futures.rpi_obu`, `futures.tickers`, `futures.trades`, `futures.candlesticks`, `futures.public_liquidates`, `futures.contract_info`, `futures.contract_stats`, `futures.adl_warning` | `futures.orders`, `futures.usertrades`, `futures.positions`, `futures.balances`, `futures.liquidates`, `futures.auto_deleverages`, `futures.position_closes`, `futures.reduce_risk_limits`, `futures.position_adl_rank`, `futures.orders_v2` |
+
+The notices `spot.system` and `futures.system` need no subscription and arrive as `Event::Notice`. `Subscription::raw` subscribes to a channel that has no constructor, and its data arrives as `Event::Unknown`.
+
+**What it checks.** Only a field that gives a message its meaning can fail it, such as what the message is about, its place in a sequence, a price or a size. Every other field is a `hfat_core::ws::Field`, which holds `Absent`, `Value` or `Unreadable` on its own. A message that cannot be read at all is `Event::Undecodable`, with the bytes that arrived.
+
+**The order book.** `ContinuityCheck` holds no book. The channels `spot.obu`, `futures.obu` and `futures.rpi_obu` send a whole book first. The changes of `spot.order_book_update` and `futures.order_book_update` start from a book that you read over REST with its id: pass the id to `ContinuityCheck::anchor`, then check the messages, those that arrived before the REST answer included.
+
+**Errors.** A connection fails with `hfat_core::ws::Error`, never with `hfat_gate::Error`. A refused request is `Event::Refused` and the connection stays open.
+
+**What it does not do.**
+
+- It keeps no order book. It gives the changes and the check.
+- It does not connect again, subscribe again, send a ping of its own or time out. Your code does that, around `next`, and without a ping Gate closes a quiet connection.
+- It places and cancels no order over WebSocket. Orders go over REST.
+- The connector of `hfat-core` uses no proxy and offers no compression.
+- Gate's `futures.autoorders` has no type.
+
+The library under the connector writes the handshake and every message through the `log` crate at the level `trace`, and a private subscription holds the API key and a signature. A program that collects that level leaves out the target `tungstenite`.
+
 ## Comparison with other Rust clients of Gate
 
-Measured on 2026-12-22, on the version in the header of each column. The cells of `hfat-gate` on crates.io, the last release and the downloads state its release day, 2026-12-24. The behaviour of the other crates was read from their source and not run, except for the figures under Speed. The row on packages counts the crate and every package that it pulls in on Linux, with the default features, and with only the feature `gate` for `ccxt`: `cargo tree -p <crate> --target x86_64-unknown-linux-gnu --prefix none` in a crate that depends on it, with the marker `(*)` removed, then `sort -u | wc -l`. The row on advisories is the result of `cargo deny check advisories` in the same crate. That command also reports RUSTSEC-2026-0620 (`curve25519-dalek`) for `gateio-rs` and `ccxt`. The table leaves it out, because it affects only builds with the AVX-512 backend.
+Measured on 2026-12-22, on the version in the header of each column. The cells of `hfat-gate` on crates.io, the last release and the downloads state its release day, 2026-12-24. The behaviour of the other crates was read from their source and not run, except for the figures under Speed. The other cells of `hfat-gate` were measured on 0.1.0, and its WebSocket row states 0.2.0. The row on packages counts the crate and every package that it pulls in on Linux, with the default features, and with only the feature `gate` for `ccxt`: `cargo tree -p <crate> --target x86_64-unknown-linux-gnu --prefix none` in a crate that depends on it, with the marker `(*)` removed, then `sort -u | wc -l`. The row on advisories is the result of `cargo deny check advisories` in the same crate. That command also reports RUSTSEC-2026-0620 (`curve25519-dalek`) for `gateio-rs` and `ccxt`. The table leaves it out, because it affects only builds with the AVX-512 backend.
 
-`hfat-gate` loses on downloads and on WebSocket. `ccxt` covers more REST routes, and `gateio-rs` pulls in fewer packages and is faster on the spot market.
+`hfat-gate` loses on downloads. `ccxt` covers more REST routes, and `gateio-rs` pulls in fewer packages and is faster on the spot market.
 
 | | `hfat-gate` 0.1.0 | `gateio-rs` 0.1.0 | `ccxt` 4.5.98, feature `gate` | `wickra-exchange` 0.2.3 |
 |---|---|---|---|---|
@@ -143,7 +281,7 @@ Measured on 2026-12-22, on the version in the header of each column. The cells o
 | New signature on each retry | yes | no retry | no retry by default, and `maxRetriesOnFailure` signs each attempt again | no, up to 3 retries of an HTTP 429 or 418 and of a timed-out `GET` resend the signed request |
 | Server clock | `sync_clock`, signed offset | an unsigned manual delta | off by default | `Gate::sync_time`, run by the user, signed offset |
 | Default timeout / rate limit | 10 s / none | `ureq` defaults / none | 10 s / limiter on | 10 s / none |
-| WebSocket | no | no | yes, in `ccxt-pro` | yes, spot and USDT futures |
+| WebSocket | yes, spot and futures, from 0.2.0; no order entry | no | yes, in `ccxt-pro` | yes, spot and USDT futures |
 | OpenSSL in `cargo tree`, all targets | no | no by default, yes with `enable-hyper` | no | no |
 | Packages in `cargo tree` (Linux) | 121 | 76 | 174 | 159 |
 | `cargo deny check advisories` | no advisory | `dotenv` unmaintained (RUSTSEC-2021-0141) | `rsa` RUSTSEC-2023-0071, `crypto-bigint` RUSTSEC-2026-0387, `chrono` unmaintained (RUSTSEC-2026-0543) | no advisory |
@@ -174,6 +312,7 @@ Measured on 2026-12-22 on an AMD Ryzen 7 5800X with Linux and Rust 1.100, in a r
 - **The routes.** A check compares every route with Gate's API documentation: the method, the path, the request parameters and the answer fields. A difference that stays needs a written reason. Another check compares the variants of `Label` with Gate's list of labels, row for row. Both run on the maintainers' side before a change is merged, and are not in this repository.
 - **The public answers.** `tests/public_canary.rs` calls every endpoint that needs no key on the live API, and fails on an answer with a key that the crate does not model. You can run it: `cargo test --all-features --test public_canary -- --ignored --nocapture`.
 - **The signed answers.** Every signed route has a test with a stored answer. It is a recorded answer, Gate's own printed example, or an answer built from Gate's field tables.
+- **The WebSocket.** A check compares the channels of both markets with Gate's documentation, on the maintainers' side. Tests decode recorded public messages and the example messages of Gate's pages, the private ones from the examples only. A live test subscribes to every public channel: `cargo test --all-features --features hfat-core/ws-tungstenite --test public_canary_ws -- --ignored --nocapture`.
 - **The signature.** The tests compare the signature with values that a separate HMAC implementation computed, because Gate prints no example of a signature.
 - **The features.** The tests run with every feature, with the default ones, and with each section alone.
 - **The examples.** On 2026-12-22 `spot_balance`, `spot_limit_order`, `spot_order_status` and `spot_cancel_order` ran once against the live API with a real account, and the balance, the order, its status and its cancellation were correct.
@@ -205,11 +344,12 @@ Each section of Gate's documentation is a feature, and each builds without the o
 | `account` | no | account | `GateClient::account` |
 | `rebate` | no | rebate | `GateClient::rebate` |
 
-Three more groups of features:
+Four more groups of features:
 
+- WebSocket: `ws`, not a default. It adds the protocol of each market whose feature is on, as under WebSocket.
 - Key type: `hmac` (default). Gate accepts one kind of API key, an HMAC key that signs with SHA-512, so a key made with `Credentials::hmac_sha256` is refused with a `SignError` before anything is sent.
 - TLS: `reqwest` (default) and `reqwest-no-provider`, as described under Install.
-- `deny-unknown-fields` makes every answer type fail on a key that it does not model. It is meant for tests. A program that reads real answers must not enable it, because an answer with a key that the crate does not model would then fail.
+- `deny-unknown-fields` makes every answer type fail on a key that it does not model, and a WebSocket message on a value that is not of the documented type. It is meant for tests. A program that reads real answers must not enable it, because an answer with a key that the crate does not model would then fail.
 
 ```sh
 cargo add hfat-gate --features futures,wallet
@@ -516,7 +656,7 @@ The feature `hmac` builds `Credentials::hmac_sha256` and `Credentials::hmac_sha5
 
 What is protected, and what is not:
 
-- **The API key and the HMAC secret** are `secrecy` types. Neither `Debug`, nor a log line, nor an error text can print them, and `secrecy` zeroes their memory when they are dropped.
+- **The API key and the HMAC secret** are `secrecy` types. Neither `Debug`, nor an error text, nor a log line of these crates can print them, and `secrecy` zeroes their memory when they are dropped.
 - **The stack.** The signing libraries leave copies of a key on the stack. `Credentials::sign` runs the code that touches the key in functions that are never inlined, and then overwrites part of the stack below them. This works as far as the compiler allows, and nothing guarantees it.
 - **The HTTP stack copies the API key.** Every request carries it in a header, and it passes through the transport and the HTTP and TLS libraries. This crate cannot clear their buffers.
 - **A key read from an environment variable** stays in the environment of the process until it ends, and on Linux in `/proc/<pid>/environ`. Removing the variable does not erase it. Read the key from a file instead.
@@ -544,13 +684,16 @@ Do:
 - **Read the `ApiError` of a trail order route by its variant.** Gate answers a refused trail order with HTTP 200 and a `code` other than `0`. The client returns it as `ApiError::Code`, whose outcome is `Unknown`, so read the order before you send again.
 - **Keep a fallback arm when you match a `Label`.** A label that this release does not name arrives as `Label::Unknown(text)`.
 - **Know that the client sends `X-Gate-Size-Decimal: 1` on every request.** Section "Markets and features" says what it means for a futures size.
+- **Call `Connection::next` all the time on a WebSocket, and `Connection::ping` when the connection stays quiet.** A ping frame of Gate is answered only while `next` runs. Gate closed a quiet connection after about 61 seconds (measured 2026-12-24).
+- **Keep one `ContinuityCheck` for each order book of each connection.** After a gap or a new connection the book is wrong until a whole one arrives.
 
 Do not:
 
 - **Do not enable `deny-unknown-fields` in a program that reads real answers.** The feature makes an answer fail on a key that the crate does not model, and Gate can add keys. It is for tests.
 - **Do not put the API key or the secret in source code, in an environment variable or in a log.**
 - **Do not expect the client to retry, limit the rate or fix a request.** It sends each request once and changes nothing that you built.
-- **Do not promise a WebSocket or an endpoint that the tables under Endpoints do not list.**
+- **Do not expect the WebSocket connection to reconnect, to subscribe again or to keep a book.** Your code does that.
+- **Do not promise order entry over WebSocket, or an endpoint or a channel that the tables under Endpoints and WebSocket do not list.**
 
 ## Minimum supported Rust version
 

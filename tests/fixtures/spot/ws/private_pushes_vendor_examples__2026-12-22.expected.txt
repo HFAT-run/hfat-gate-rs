@@ -1,0 +1,38 @@
+spot.orders update 1694655225 1694655225315 time_us=-
+  account=spot amend_text=- amount=0.0001 avg_deal_price=0 biz_info=- create_time=1694655225 create_time_ms=1694655225315 currency_pair=BTC_USD event=put fee=0 fee_currency=USDC filled_amount=812.8 filled_total=0 finish_as=open gt_fee=0 id=399123456 left=0.0001 money=USDC point_fee=0 price=26253.3 rebated_fee=0 rebated_fee_currency=USDC side=sell slippage=0.05 stock=BTC stp_act=- stp_id=0 text=t-testtext time_in_force=gtc trade_mode=QuoteSideUnified type=limit update_time=1694655225 update_time_ms=1694655225315 user=3497082
+spot.orders update 1694655225 1694655225315 time_us=1694655225315456
+  account=spot amend_text=- amount=0.0001 avg_deal_price=0 biz_info=- create_time=1694655225 create_time_ms=1694655225315 create_time_us=1694655225315000 currency_pair=BTC_USD event=put fee=0 fee_currency=USDC filled_amount=812.8 filled_total=0 finish_as=open gt_fee=0 id=399123456 left=0.0001 money=USDC point_fee=0 price=26253.3 rebated_fee=0 rebated_fee_currency=USDC side=sell slippage=0.05 stock=BTC stp_act=- stp_id=0 text=t-testtext time_in_force=gtc trade_mode=QuoteSideUnified type=limit update_time=1694655225 update_time_ms=1694655225315 update_time_us=1694655225315000 user=3497082
+spot.usertrades update 1605176741 1605176741763 time_us=-
+  amount=1 create_time=1605176741 create_time_ms=1605176741123.456 currency_pair=BTC_USD fee=0.002 gt_fee=0 id=5736713 id_market=5736713 money=USDC order_id=30784428 point_fee=0 price=10000 role=taker side=sell stock=BTC text=apiv4 trade_mode=QuoteSideUnified user_id=1000001
+spot.usertrades update 1605176741 1605176741763 time_us=1605176741763456
+  amount=1 create_time=1605176741 create_time_ms=1605176741123.456 create_time_us=1605176741123456 currency_pair=BTC_USD fee=0.002 gt_fee=0 id=5736713 id_market=5736713 money=USDC order_id=30784428 point_fee=0 price=10000 role=taker side=sell stock=BTC text=apiv4 trade_mode=QuoteSideUnified user_id=1000001
+spot.balances update 1605248616 1605248616763 time_us=-
+  available=222244.3827 change=0 change_type=order-create currency=USDT freeze=5 freeze_change=5 timestamp=1667556323 timestamp_ms=1667556323730 total=222244.3827652 user=1000001
+spot.balances update 1605248616 1605248616763 time_us=1605248616763456
+  available=222244.3827 change=0 change_type=order-create currency=USDT freeze=5 freeze_change=5 timestamp=1667556323 timestamp_ms=1667556323730 timestamp_us=1667556323730000 total=222244.3827652 user=1000001
+spot.priceorders update 1691847986 1691847986454 time_us=-
+  amount=26666.667 ctime=1691517983131 currency_type=METAN engine_type=normal err_msg= exchange_type=USDT fired_order_id=0 ftime=-62135596800000 id=247480109 instant_cancel=false is_stop_order=false market=METAN_USDT order_type=limit price=0.003 reason= side=buy source= trigger_expiration=900 trigger_price=0.00302 trigger_rule=<= uid=13679450
+spot.orders_v2 update 1694655225 1694655225315 time_us=-
+  account=spot amend_text=- amount=0.0001 avg_deal_price=0 biz_info=- create_time=1694655225 create_time_ms=1694655225315 currency_pair=BTC_USD event=put fee_currency=USDC filled_amount=812.8 filled_total=0 finish_as=open id=399123456 left=0.0001 money=USDC price=26253.3 rebated_fee_currency=USDC side=sell slippage=0.05 stock=BTC stp_act=- stp_id=0 text=t-testtext time_in_force=gtc trade_mode=QuoteSideUnified type=limit update_time=1694655225 update_time_ms=1694655225315 user=3497082
+spot.orders_v2 update 1694655225 1694655225315 time_us=1694655225315456
+  account=spot amend_text=- amount=0.0001 avg_deal_price=0 biz_info=- create_time=1694655225 create_time_ms=1694655225315 create_time_us=1694655225315000 currency_pair=BTC_USD event=put fee_currency=USDC filled_amount=812.8 filled_total=0 finish_as=open id=399123456 left=0.0001 money=USDC price=26253.3 rebated_fee_currency=USDC side=sell slippage=0.05 stock=BTC stp_act=- stp_id=0 text=t-testtext time_in_force=gtc trade_mode=QuoteSideUnified type=limit update_time=1694655225 update_time_ms=1694655225315 update_time_us=1694655225315000 user=3497082
+spot.usertrades_v2 update 1605176741 1605176741763 time_us=-
+  amount=1 create_time=1605176741 create_time_ms=1605176741123.456 currency_pair=BTC_USD id=5736713 id_market=5736713 money=USDC order_id=30784428 price=10000 role=taker side=sell stock=BTC text=apiv4 trade_mode=QuoteSideUnified user_id=1000001
+spot.usertrades_v2 update 1605176741 1605176741763 time_us=1605176741763456
+  amount=1 create_time=1605176741 create_time_ms=1605176741123.456 create_time_us=1605176741123456 currency_pair=BTC_USD id=5736713 id_market=5736713 money=USDC order_id=30784428 price=10000 role=taker side=sell stock=BTC text=apiv4 trade_mode=QuoteSideUnified user_id=1000001
+spot.margin_balances update 1605248616 1605248616763 time_us=-
+  available=999.999836 borrowed=0 change=-0.002 currency=BTC currency_pair=BTC_USDT freeze=1 interest=0 timestamp=1605248812 timestamp_ms=1605248812123 user=1000001
+spot.margin_balances update 1605248616 1605248616763 time_us=1605248616763456
+  available=999.999836 borrowed=0 change=-0.002 currency=BTC currency_pair=BTC_USDT freeze=1 interest=0 timestamp=1605248812 timestamp_ms=1605248812123 timestamp_us=1605248812123000 user=1000001
+spot.funding_balances update 1605248616 1605248616763 time_us=-
+  change=100 currency=USDT freeze=100 lent=0 timestamp=1605248616 timestamp_ms=1605248616123 user=1000001
+spot.funding_balances update 1605248616 1605248616763 time_us=1605248616763456
+  change=100 currency=USDT freeze=100 lent=0 timestamp=1605248616 timestamp_ms=1605248616123 timestamp_us=1605248616123000 user=1000001
+spot.cross_balances update 1605248616 1605248616763 time_us=-
+  available=1022943.325075926 change=100 change_type=cross-margin-transfer currency=USDT freeze=0 freeze_change=0 timestamp=1605248616 timestamp_ms=1605248616123 total=1032951.325075926 user=1000001
+spot.cross_balances update 1605248616 1605248616763 time_us=1605248616763456
+  available=1022943.325075926 change=100 change_type=cross-margin-transfer currency=USDT freeze=0 freeze_change=0 timestamp=1605248616 timestamp_ms=1605248616123 timestamp_us=1605248616123000 total=1032951.325075926 user=1000001
+spot.cross_loan update 1658289372 1658289372763 time_us=-
+  available=0.078054772536 borrowed=0.01 change=0.01 currency=BTC interest=0.00001375 timestamp=1658289372338 total=4.992341029566 user=1000001
+spot.cross_loan update 1658289372 1658289372763 time_us=1658289372763456
+  available=0.078054772536 borrowed=0.01 change=0.01 currency=BTC interest=0.00001375 timestamp=1658289372338 timestamp_us=1658289372338000 total=4.992341029566 user=1000001

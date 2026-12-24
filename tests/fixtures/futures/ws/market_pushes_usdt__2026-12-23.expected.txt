@@ -1,0 +1,40 @@
+futures.tickers update 1797982529842 time_us=1797982529842467
+  contract=BTC_USDT last=48218.2 mark_price=48218.7 index_price=48230.15 funding_rate=0.0001 funding_rate_indicative=0.0001 funding_interval=28800 funding_offset=0 funding_next_apply=1797984000 total_size=717798328 volume_24h=962649854 volume_24h_base=96264.9854 volume_24h_quote=4641724318 volume_24h_settle=4641724318 volume_24h_btc=- volume_24h_usd=- volume_24_btc=- volume_24_usd=- low_24h=44600 high_24h=49580 change_percentage=7.3505 change_price=3301.6 change_from=24h price_type=last quanto_base_rate=- event_type=- t=1797982529507 t_us=1797982529507000
+futures.trades update 1797982529885 time_us=1797982529885952
+  contract=BTC_USDT id=953242263 size=1 price=48218.2 is_internal=- create_time=1797982529 create_time_ms=1797982529885 create_time_us=1797982529885537
+futures.trades update 1797982530631 time_us=1797982530631563
+  contract=BTC_USDT id=953242358 size=-53 price=48228.9 is_internal=- create_time=1797982530 create_time_ms=1797982530631 create_time_us=1797982530631242
+futures.candlesticks update 1797982531205 time_us=1797982531205568
+  n=1m_BTC_USDT t=1797982500 o=48200.2 c=48228.9 h=48229 l=48183.8 v=237673 a=1145808.39664 w=false t_us=1797982500000000
+futures.candlesticks update 1797982532967 time_us=1797982532967716
+  n=1m_mark_BTC_USDT t=1797982500 o=48206.7 c=48228.9 h=48228.9 l=48187.7 v=0 a=0 w=false t_us=1797982500000000
+futures.candlesticks update 1797982530833 time_us=1797982530833255
+  n=10s_index_BTC_USDT t=1797982520 o=48218.95 c=48230.15 h=48231.43 l=48218.28 v=0 a=0 w=true t_us=1797982520000000
+  n=10s_index_BTC_USDT t=1797982530 o=48230.15 c=48230.15 h=48230.15 l=48230.15 v=0 a=0 w=false t_us=1797982530000000
+futures.public_liquidates update 1797982729604 time_us=1797982729604855
+  contract=BTC_USDT price=47945 size=-984 time=1797982729032 time_us=1797982729032000
+futures.public_liquidates update 1797982763605 time_us=1797982763605406
+  contract=ETH_USDT price=1541.73 size=-15.2 time=1797982763089 time_us=1797982763089000
+  contract=ETH_USDT price=1541.81 size=-0.4 time=1797982763528 time_us=1797982763528000
+futures.contract_info all 1797982529791 time_us=-
+  contract=MIRA_USDT quanto_multiplier=1 order_price_round=0.00001 mark_price_round=0.00001
+    tier=1 risk_limit=5000 initial_rate=0.04 maintenance_rate=0.02 leverage_max=25 contract=- deduction=0
+    tier=2 risk_limit=10000 initial_rate=0.05 maintenance_rate=0.025 leverage_max=20 contract=- deduction=25
+    tier=3 risk_limit=20000 initial_rate=0.05555 maintenance_rate=0.03 leverage_max=18 contract=- deduction=75
+    tier=4 risk_limit=50000 initial_rate=0.06666 maintenance_rate=0.04 leverage_max=15 contract=- deduction=275
+    tier=5 risk_limit=100000 initial_rate=0.0833 maintenance_rate=0.045 leverage_max=12 contract=- deduction=525
+    tier=6 risk_limit=150000 initial_rate=0.1 maintenance_rate=0.05 leverage_max=10 contract=- deduction=1025
+    tier=7 risk_limit=200000 initial_rate=0.125 maintenance_rate=0.06 leverage_max=8 contract=- deduction=2525
+    tier=8 risk_limit=500000 initial_rate=0.1515 maintenance_rate=0.08 leverage_max=6.6 contract=- deduction=6525
+    tier=9 risk_limit=700000 initial_rate=0.2 maintenance_rate=0.1 leverage_max=5 contract=- deduction=16525
+    tier=10 risk_limit=1000000 initial_rate=0.25 maintenance_rate=0.15 leverage_max=4 contract=- deduction=51525
+    tier=11 risk_limit=1500000 initial_rate=0.333 maintenance_rate=0.25 leverage_max=3 contract=- deduction=151525
+    tier=12 risk_limit=2000000 initial_rate=0.5 maintenance_rate=0.35 leverage_max=2 contract=- deduction=301525
+    tier=13 risk_limit=3000000 initial_rate=0.666 maintenance_rate=0.5 leverage_max=1.5 contract=- deduction=601525
+    tier=14 risk_limit=4000000 initial_rate=0.75 maintenance_rate=0.6 leverage_max=1.33 contract=- deduction=901525
+    tier=15 risk_limit=5000000 initial_rate=0.83 maintenance_rate=0.7 leverage_max=1.2 contract=- deduction=1301525
+    tier=16 risk_limit=10000000 initial_rate=0.95 maintenance_rate=0.8 leverage_max=1.05 contract=- deduction=1801525
+futures.contract_stats update 1797982666610 time_us=1797982666610969
+  contract=DOGE_USDT time=1797982500 time_us=1797982500000000 mark_price=0 lsr_taker=1.0302258988227808 lsr_account=2.143288084464555 long_liq_size=0 long_liq_amount=0 long_liq_usd=0 short_liq_size=0 short_liq_amount=0 short_liq_usd=0 open_interest=309271236 open_interest_usd=157975747.3488 top_lsr_account=0.4 top_lsr_size=0.8484285035039132
+futures.contract_stats update 1797982726607 time_us=1797982726607792
+  contract=ETH_USDT time=1797982500 time_us=1797982500000000 mark_price=0 lsr_taker=2.651219815449894 lsr_account=1.368732034493772 long_liq_size=0 long_liq_amount=0 long_liq_usd=0 short_liq_size=0 short_liq_amount=0 short_liq_usd=0 open_interest=79695590 open_interest_usd=1235353371.031 top_lsr_account=0.4761904761904762 top_lsr_size=0.8184120793673003

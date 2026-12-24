@@ -1,7 +1,7 @@
 [package]
 name = "hfat-gate"
 description = "Rust client for the Gate (Gate.io) REST API v4: typed spot and futures endpoints, Decimal amounts, HMAC-SHA512 signing, and errors that say whether an order may have executed."
-version = "0.1.0"
+version = "0.2.0"
 edition = "2024"
 rust-version = "1.88"
 license = "MIT OR Apache-2.0"
@@ -32,10 +32,11 @@ unified = []
 margin = []
 account = []
 rebate = []
-deny-unknown-fields = []
+ws = ["hfat-core/ws", "serde_json/raw_value"]
+deny-unknown-fields = ["hfat-core/strict-fields"]
 
 [dependencies]
-hfat-core = { version = "0.1.0", default-features = false }
+hfat-core = { version = "0.2.0", default-features = false }
 rust_decimal = "1.43.0"
 serde = { version = "1.0.229", features = ["derive"] }
 serde_json = "1.0.151"
@@ -43,6 +44,18 @@ serde_json = "1.0.151"
 [dev-dependencies]
 serde_path_to_error = "0.1.20"
 tokio = { version = "1.53.2", features = ["macros", "rt-multi-thread", "time"] }
+
+[[test]]
+name = "public_canary_ws"
+required-features = ["futures", "spot", "ws", "deny-unknown-fields", "hfat-core/ws-tungstenite"]
+
+[[example]]
+name = "futures_book_stream"
+required-features = ["futures", "ws", "hfat-core/ws-tungstenite"]
+
+[[example]]
+name = "futures_limit_order"
+required-features = ["reqwest", "hmac", "futures"]
 
 [[example]]
 name = "spot_price"

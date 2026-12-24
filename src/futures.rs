@@ -61,6 +61,8 @@ mod switch_position_margin_mode;
 mod switch_position_margin_mode_hedge;
 pub mod types;
 mod update_futures_trail_order;
+#[cfg(feature = "ws")]
+pub mod ws;
 
 pub use cancel_all_futures_orders::CancelAllFuturesOrders;
 pub use cancel_all_futures_price_triggered_orders::CancelAllFuturesPriceTriggeredOrders;

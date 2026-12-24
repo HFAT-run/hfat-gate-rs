@@ -8,7 +8,10 @@
 
 use std::fmt;
 use std::sync::Arc;
-#[cfg(feature = "hmac")]
+#[cfg(any(
+    feature = "hmac",
+    all(feature = "ws", any(feature = "spot", feature = "futures"))
+))]
 use std::time::{SystemTime, UNIX_EPOCH};
 
 use hfat_core::bytes::Bytes;
@@ -395,13 +398,17 @@ fn decode<R: DeserializeOwned>(
     }
 }
 
-/// The time as a count of seconds since 1970-01-01 UTC, the unit of the `Timestamp` header.
-#[cfg(feature = "hmac")]
-fn timestamp_seconds(time: SystemTime) -> Result<u64, SignError> {
+/// The time as a count of seconds since 1970-01-01 UTC, the unit of the `Timestamp` header and of
+/// the `time` of a WebSocket request.
+#[cfg(any(
+    feature = "hmac",
+    all(feature = "ws", any(feature = "spot", feature = "futures"))
+))]
+pub(crate) fn timestamp_seconds(time: SystemTime) -> Result<u64, SignError> {
     time.duration_since(UNIX_EPOCH)
         .map(|since_epoch| since_epoch.as_secs())
         .map_err(|_| {
-            SignError::new("the clock reads a time before 1970-01-01, which Gate cannot sign")
+            SignError::new("the clock reads a time before 1970-01-01, so no request can state it")
         })
 }
 

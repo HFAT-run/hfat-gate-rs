@@ -38,6 +38,8 @@ mod list_spot_orders;
 mod list_spot_price_triggered_orders;
 mod list_spot_trades;
 pub mod types;
+#[cfg(feature = "ws")]
+pub mod ws;
 
 pub use cancel_all_spot_orders::{CancelAllSpotOrders, OrderCancellation};
 pub use cancel_all_spot_price_triggered_orders::CancelAllSpotPriceTriggeredOrders;

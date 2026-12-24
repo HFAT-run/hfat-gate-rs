@@ -2,6 +2,29 @@
 
 All notable changes to `hfat-gate` are recorded in this file. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the crate follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html). While the major version is 0, a minor release can change the public API.
 
+## [0.2.0] - 2026-12-24
+
+### Added
+
+- The feature `ws`, not a default: the WebSocket of the spot market beside the feature `spot` and of the futures market, `usdt` and `btc`, beside `futures`. `spot::ws::SpotWebSocket` and `futures::ws::FuturesWebSocket` implement `hfat_core::ws::Protocol`: they build the handshake and the requests and read each message into a typed event. They open no connection, which is what `hfat_core::ws::Connection` does. Both take a clock, credentials (feature `hmac`), a base URL (`wss://api.gateio.ws` and `wss://fx-ws.gateio.ws` by default) and microsecond times, and both send a subscription with an id through `subscribe_with_id`. The futures handshake carries `X-Gate-Size-Decimal: 1`.
+- 18 spot channels, each with a constructor of `spot::ws::Subscription`: `spot.order_book`, `spot.order_book_update`, `spot.book_ticker`, `spot.obu`, `spot.tickers`, `spot.trades`, `spot.trades_v2`, `spot.candlesticks`, `spot.orders`, `spot.orders_v2`, `spot.usertrades`, `spot.usertrades_v2`, `spot.balances`, `spot.margin_balances`, `spot.funding_balances`, `spot.cross_balances`, `spot.cross_loan` and `spot.priceorders`.
+- 23 futures channels, each with a constructor of `futures::ws::Subscription`: `futures.order_book`, `futures.order_book_update`, `futures.book_ticker`, `futures.obu`, `futures.rpi_order_book`, `futures.rpi_obu`, `futures.tickers`, `futures.trades`, `futures.candlesticks`, `futures.public_liquidates`, `futures.contract_info`, `futures.contract_stats`, `futures.adl_warning`, `futures.orders`, `futures.usertrades`, `futures.positions`, `futures.balances`, `futures.liquidates`, `futures.auto_deleverages`, `futures.position_closes`, `futures.reduce_risk_limits`, `futures.position_adl_rank` and `futures.orders_v2`.
+- Private subscriptions are signed one by one with HMAC and SHA-512, and the connection has no login.
+- The events: the data of each channel as one variant of the market's `Data`, the answers to a request, and the notices `spot.system` and `futures.system`. `Subscription::raw` subscribes to a channel that has no constructor.
+- The public types of `websocket`, which `spot::ws` and `futures::ws` re-export: `Acknowledgement`, `Refusal`, `ErrorCode`, `Push`, `PushEvent`, `Topic`, `SystemNotice`, `SystemNoticeType`, `CandlestickInterval`, `ObuLevel` and `OrderBookUpdateFrequency`.
+- The other public types of `spot::ws`: `SpotWebSocket`, `SpotVocabulary`, `Subscription`, `Channel`, `Data`, `Event`, `OrderBookDepth` and `OrderBookInterval`, and the data types `Balance`, `BalanceChangeType`, `BookTicker`, `Candlestick`, `CrossLoan`, `FundingBalance`, `MarginBalance`, `ObuUpdate`, `Order`, `OrderBook`, `OrderBookUpdate`, `OrderEvent`, `OrderPushType`, `OrderV2`, `PriceOrder`, `Ticker`, `Trade`, `TradeMode`, `Usertrade` and `UsertradeV2`.
+- The other public types of `futures::ws`: `FuturesWebSocket`, `FuturesVocabulary`, `Subscription`, `Channel`, `Data`, `Event`, `ContractStatsInterval`, `OrderBookLimit`, `OrderBookUpdateLevel` and `RpiOrderBookLimit`, and the data types `AdlWarning`, `AutoDeleverage`, `Balance`, `BalanceType`, `BookTicker`, `Candlestick`, `ContractInfo`, `ContractRiskLimitTier`, `ContractStats`, `Liquidate`, `ObuLevelChange`, `ObuUpdate`, `Order`, `OrderBook`, `OrderBookLevel`, `OrderBookUpdate`, `OrderV2`, `OrderV2FinishAs`, `Position`, `PositionAdlRank`, `PositionClose`, `PublicLiquidate`, `ReduceRiskLimit`, `Ticker`, `TickerEventType`, `TickerPriceType`, `Trade` and `Usertrade`.
+- `sequence_link` on the order book types, for `hfat_core::ws::ContinuityCheck`.
+- With the feature `deny-unknown-fields`, a WebSocket message with a value that is not of the documented type fails too.
+- `idle_limit` of both WebSocket protocols returns 60 seconds. Gate publishes no timeout, and on 2026-12-24 both hosts closed a connection on which nothing was sent or received for about 61 seconds. A program sends the ping of the protocol before that.
+- The example `futures_book_stream`, which follows a futures order book without a key.
+- The example `futures_limit_order`, which places a limit order on a USDT futures contract 2 percent below the mark price and says what is known about it when the call fails. It places a real order.
+
+### Changed
+
+- `hfat-gate` depends on `hfat-core` 0.2.0. A program that also depends on `hfat-core`, for example for a `Transport` of its own, moves that requirement to 0.2.0, because the compiler treats the types of 0.1 and of 0.2 as different types.
+- The text of the `SignError` for a clock that reads a time before 1970-01-01 now says that no request can state that time.
+
 ## [0.1.0] - 2026-12-24
 
 The first release: an unofficial typed client for the REST API of [Gate](https://www.gate.com), written on `hfat-core`.

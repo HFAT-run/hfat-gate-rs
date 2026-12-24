@@ -1,0 +1,46 @@
+futures.orders update 1541505434 1541505434123 time_us=-
+  amend_text=- bbo=- biz_info=- contract=BTC_USDT create_time=1628736847 create_time_ms=1628736847325 fee=0.0009290592 fill_price=40000.4 finish_as=filled finish_time=1628736848 finish_time_ms=1628736848321 iceberg=0 id=4872460 id_string=4872460 is_close=false is_liq=false is_reduce_only=false is_voucher=false left=0 leverage=10 market_order_slip_ratio=0.03 mkfr=-0.00025 point_fee=0 pos_margin_mode=cross price=40000.4 refr=0 refu=0 role=taker size=1.5 status=finished stp_act=- stp_id=0 text=api tif=gtc tkfr=0.0005 update_id=1 update_time=1541505434123 user=110xxxxx
+futures.orders update 1541505434 1541505434123 time_us=-
+  contract=BTC_USDT create_time=1628736847 create_time_ms=1628736847325 fill_price=40000.4 finish_as=filled finish_time=1628736848 finish_time_ms=1628736848321 iceberg=0 id=4872460 id_string=4872460 is_close=false is_liq=false is_reduce_only=false left=0 market_order_slip_ratio=0.03 mkfr=-0.00025 price=40000.4 size=1 status=finished text=api tif=gtc tkfr=0.0005 update_id=1 update_time=1541505434123 user=110xxxxx
+futures.orders update 1541505434 1541505434123 time_us=1541505434123456
+  contract=BTC_USDT create_time=1628736847 create_time_ms=1628736847325 create_time_us=1628736847325000 fill_price=40000.4 finish_as=filled finish_time=1628736848 finish_time_ms=1628736848321 finish_time_us=1628736848321000 iceberg=0 id=4872460 id_string=4872460 is_close=false is_liq=false is_reduce_only=false left=0 market_order_slip_ratio=0.03 mkfr=-0.00025 price=40000.4 size=1 status=finished text=api tif=gtc tkfr=0.0005 update_id=1 update_time=1541505434123 update_time_us=1541505434123000 user=110xxxxx
+futures.orders_v2 update 1628736848 1628736848325 time_us=-
+  amend_text=- bbo=- biz_info=- contract=BTC_USDT create_time=1628736847 create_time_ms=1628736847325 fill_price=40000.4 finish_as=filled finish_time=1628736848 finish_time_ms=1628736848321 iceberg=0 id=4872460 id_string=4872460 is_close=false is_liq=false is_reduce_only=false is_voucher=false left=0 leverage=10 market_order_slip_ratio=0.03 mkfr=-0.00025 pos_margin_mode=cross price=40000.4 size=1.5 status=finished stp_act=- stp_id=0 text=api tif=gtc update_id=1 update_time_ms=1628736848320 user=20011
+futures.orders_v2 update 1628736848 1628736848325 time_us=1628736848325456
+  amend_text=- bbo=- biz_info=- contract=BTC_USDT create_time=1628736847 create_time_ms=1628736847325 create_time_us=1628736847325000 fill_price=40000.4 finish_as=filled finish_time=1628736848 finish_time_ms=1628736848321 finish_time_us=1628736848321000 iceberg=0 id=4872460 id_string=4872460 is_close=false is_liq=false is_reduce_only=false is_voucher=false left=0 leverage=10 market_order_slip_ratio=0.03 mkfr=-0.00025 pos_margin_mode=cross price=40000.4 size=1.5 status=finished stp_act=- stp_id=0 text=api tif=gtc update_id=1 update_time_ms=1628736848320 update_time_us=1628736848320000 user=20011
+futures.usertrades update 1543205083 1543205083123 time_us=-
+  amend_text=amend biz_info=- close_size=0 contract=BTC_USDT create_time=1628736848 create_time_ms=1628736848321 fee=0.0009290592 id=3335259 order_id=4872460 point_fee=0 price=40000.4 role=maker size=1 text=api
+futures.usertrades update 1543205083 1543205083123 time_us=-
+  contract=BTC_USDT create_time=1628736848 create_time_ms=1628736848321 fee=0.0009290592 id=3335259 order_id=4872460 point_fee=0 price=40000.4 role=maker size=1 text=api
+futures.usertrades update 1543205083 1543205083123 time_us=1543205083123456
+  contract=BTC_USDT create_time=1628736848 create_time_ms=1628736848321 create_time_us=1628736848321000 fee=0.0009290592 id=3335259 order_id=4872460 point_fee=0 price=40000.4 role=maker size=1 text=api
+futures.positions update 1588212926 1588212926123 time_us=-
+  contract=BTC_USDT cross_leverage_limit=0 entry_price=40000.36666661111 history_pnl=-0.000108569505 history_point=0 last_close_pnl=-0.000050123368 lever=10 leverage=0 leverage_max=100 liq_price=0.1 maintenance_rate=0.005 margin=49.999890611186 mode=single pos_margin_mode=cross realised_pnl=-0.0000000125 realised_point=0 risk_limit=100 size=3 time=1628736848 time_ms=1628736848321 update_id=170919 user=110xxxxx
+futures.positions update 1588212926 1588212926123 time_us=-
+  contract=BTC_USDT leverage=0 leverage_max=100 mode=single size=3 time=1628736848 time_ms=1628736848321 update_id=170919 user=110xxxxx
+futures.positions update 1588212926 1588212926123 time_us=1588212926123456
+  contract=BTC_USDT leverage=0 leverage_max=100 mode=single size=3 time=1628736848 time_ms=1628736848321 time_us=1628736848321000 update_id=170919 user=110xxxxx
+futures.balances update 1541505434 1541505434123 time_us=-
+  balance=9.998739899488 change=-0.000002074115 contract=BTC_USDT currency=btc text=BTC_USDT:3914424 time=1547199246 time_ms=1547199246123 type=fee user=211xxx
+futures.balances update 1541505434 1541505434123 time_us=1541505434123456
+  balance=9.998739899488 change=-0.000002074115 contract=BTC_USDT currency=btc text=BTC_USDT:3914424 time=1547199246 time_ms=1547199246123 time_us=1547199246123000 type=fee user=211xxx
+futures.liquidates update 1541505434 1541505434123 time_us=-
+  contract=BTC_USDT entry_price=209 fill_price=215.1 left=0 leverage=0 liq_price=213 margin=0.007816722941 mark_price=213 order_id=4093362 order_price=215.1 order_size=-124 size=-124.5 time=1541486601 time_ms=1541486601123 user=1040xxxx
+futures.liquidates update 1541505434 1541505434123 time_us=-
+  contract=BTC_USDT entry_price=209 fill_price=215.1 left=0 leverage=0 liq_price=213 margin=0.007816722941 mark_price=213 order_id=4093362 order_price=215.1 order_size=-124 size=-124 time=1541486601 time_ms=1541486601123 user=1040xxxx
+futures.liquidates update 1541505434 1541505434123 time_us=1541505434123456
+  contract=BTC_USDT entry_price=209 fill_price=215.1 left=0 leverage=0 liq_price=213 margin=0.007816722941 mark_price=213 order_id=4093362 order_price=215.1 order_size=-124 size=-124 time=1541486601 time_ms=1541486601123 time_us=1541486601123000 user=1040xxxx
+futures.auto_deleverages update 1541505434 1541505434123 time_us=-
+  contract=BTC_USDT entry_price=209 fill_price=215.1 leverage=10 pos_margin_mode=cross position_size=10 time=1541486601 time_ms=1541486601123 trade_size=10 user=1040
+futures.auto_deleverages update 1541505434 1541505434123 time_us=-
+  contract=BTC_USDT entry_price=209 fill_price=215.1 position_size=10 time=1541486601 time_ms=1541486601123 trade_size=10 user=1040
+futures.auto_deleverages update 1541505434 1541505434123 time_us=1541505434123456
+  contract=BTC_USDT entry_price=209 fill_price=215.1 position_size=10 time=1541486601 time_ms=1541486601123 time_us=1541486601123000 trade_size=10 user=1040
+futures.position_closes update 1541505434 1541505434123 time_us=-
+  contract=BTC_USDT pnl=-0.000624354791 side=long text=web time=1547198562 time_ms=1547198562123 user=211xxxx
+futures.reduce_risk_limits update 1551858330 1551858330123 time_us=-
+  cancel_orders=0 contract=BTC_USDT leverage_max=10 liq_price=136.53 maintenance_rate=0.09 risk_limit=450 time=1551858330 time_ms=1551858330123 user=20011
+futures.reduce_risk_limits update 1551858330 1551858330123 time_us=1551858330123456
+  cancel_orders=0 contract=BTC_USDT leverage_max=10 liq_price=136.53 maintenance_rate=0.09 risk_limit=450 time=1551858330 time_ms=1551858330123 time_us=1551858330123000 user=20011
+futures.position_adl_rank update 1588212926 1588212926123 time_us=-
+  contract=BTC_USDT mode=single rank_division=1 time_ms=1588212926119 user_id=2124426495

@@ -1,0 +1,41 @@
+futures.tickers update 1541659086123 time_us=-
+  contract=BTC_USDT last=118.4 mark_price=118.35 index_price=118.36 funding_rate=-0.000114 funding_rate_indicative=0.01875 funding_interval=- funding_offset=- funding_next_apply=- total_size=73648.5 volume_24h=745487577 volume_24h_base=5526 volume_24h_quote=1665006 volume_24h_settle=178 volume_24h_btc=117 volume_24h_usd=419950 volume_24_btc=- volume_24_usd=- low_24h=99.2 high_24h=132.5 change_percentage=0.77 change_price=0.91 change_from=24h price_type=last quanto_base_rate=- event_type=- t=1541659086123 t_us=-
+futures.tickers update 1541659086123 time_us=1541659086123456
+  contract=BTC_USDT last=118.4 mark_price=118.35 index_price=118.36 funding_rate=-0.000114 funding_rate_indicative=0.01875 funding_interval=- funding_offset=- funding_next_apply=- total_size=73648.5 volume_24h=745487577 volume_24h_base=5526 volume_24h_quote=1665006 volume_24h_settle=178 volume_24h_btc=117 volume_24h_usd=419950 volume_24_btc=- volume_24_usd=- low_24h=99.2 high_24h=132.5 change_percentage=0.77 change_price=0.91 change_from=24h price_type=last quanto_base_rate=- event_type=- t=1541659086123 t_us=1541659086123000
+futures.trades update 1541503698123 time_us=-
+  contract=BTC_USDT id=27753479 size=-108.5 price=96.4 is_internal=true create_time=1545136464 create_time_ms=1545136464123 create_time_us=-
+futures.trades update 1541503698123 time_us=-
+  contract=BTC_USDT id=27753479 size=-108 price=96.4 is_internal=true create_time=1545136464 create_time_ms=1545136464123 create_time_us=-
+futures.trades update 1541503698123 time_us=1541503698123456
+  contract=BTC_USDT id=27753479 size=-108 price=96.4 is_internal=true create_time=1545136464 create_time_ms=1545136464123 create_time_us=1545136464123000
+futures.candlesticks update 1542162490123 time_us=-
+  n=1m_BTC_USDT t=1545129300 o=94.3 c=95.4 h=96.9 l=89.5 v=27525555.5 a=314732.87412 w=false t_us=-
+  n=1m_BTC_USDT t=1545129300 o=94.3 c=95.4 h=96.9 l=89.5 v=27525556 a=314732.87412 w=true t_us=-
+futures.candlesticks update 1542162490123 time_us=-
+  n=1m_BTC_USDT t=1545129300 o=94.3 c=95.4 h=96.9 l=89.5 v=27525555 a=314732.87412 w=false t_us=-
+futures.candlesticks update 1542162490123 time_us=1542162490123456
+  n=1m_BTC_USDT t=1545129300 o=94.3 c=95.4 h=96.9 l=89.5 v=27525555 a=314732.87412 w=false t_us=1545129300000000
+futures.public_liquidates update 1541505434123 time_us=-
+  contract=BTC_USDT price=215.1 size=-124.5 time=1541486601123 time_us=-
+  contract=BTC_USDT price=215.2 size=-10.5 time=1541486601456 time_us=-
+futures.public_liquidates update 1541505434123 time_us=-
+  contract=BTC_USDT price=215.1 size=-124 time=1541486601123 time_us=-
+  contract=BTC_USDT price=215.2 size=-10 time=1541486601456 time_us=-
+futures.public_liquidates update 1541505434123 time_us=1541505434123456
+  contract=BTC_USDT price=215.1 size=-124 time=1541486601123 time_us=1541486601123000
+  contract=BTC_USDT price=215.2 size=-10 time=1541486601456 time_us=1541486601456000
+futures.contract_info all 1541505434123 time_us=-
+  contract=BTC_USDT quanto_multiplier=0.0001 order_price_round=0.1 mark_price_round=0.01
+    tier=1 risk_limit=1000000 initial_rate=0.01 maintenance_rate=0.005 leverage_max=100 contract=BTC_USDT deduction=0
+futures.contract_info update 1541505434123 time_us=-
+  contract=BTC_USDT quanto_multiplier=0.0001 order_price_round=0.5 mark_price_round=0.01
+futures.contract_stats update 1541659086123 time_us=-
+  contract=BTC_USDT time=1603865400 time_us=- mark_price=8865 lsr_taker=100 lsr_account=0.5 long_liq_size=0 long_liq_amount=0 long_liq_usd=0 short_liq_size=0 short_liq_amount=0 short_liq_usd=0 open_interest=124724 open_interest_usd=1511 top_lsr_account=1.5 top_lsr_size=1.02
+futures.contract_stats update 1541659086123 time_us=1541659086123456
+  contract=BTC_USDT time=1603865400 time_us=1603865400000000 mark_price=8865 lsr_taker=100 lsr_account=0.5 long_liq_size=0 long_liq_amount=0 long_liq_usd=0 short_liq_size=0 short_liq_amount=0 short_liq_usd=0 open_interest=124724 open_interest_usd=1511 top_lsr_account=1.5 top_lsr_size=1.02
+futures.adl_warning all 1781234567123 time_us=-
+  contract=BTC_USDT state=warning settle=usdt update_time=1781234567000
+futures.adl_warning update 1781234568123 time_us=-
+  contract=BTC_USDT state=adl_risk settle=usdt update_time=1781234567000
+futures.adl_warning update 1781234578123 time_us=-
+  contract=BTC_USDT state=normal settle=usdt update_time=1781234577000

@@ -57,6 +57,11 @@ jobs:
           - { features: "--no-default-features --features account" }
           - { features: "--no-default-features --features rebate" }
           - { features: "--no-default-features --features futures,hmac" }
+          - { features: "--no-default-features --features ws" }
+          - { features: "--no-default-features --features futures,ws" }
+          - { features: "--no-default-features --features futures,hmac,ws" }
+          - { features: "--no-default-features --features spot,ws" }
+          - { features: "--no-default-features --features spot,hmac,ws" }
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -77,6 +82,19 @@ jobs:
         env:
           RUSTDOCFLAGS: -D warnings
         run: cargo doc --no-deps ${{ matrix.features }} --document-private-items
+
+  # The connector of the WebSocket is a feature of hfat-core, which no feature of this crate turns
+  # on, so no job above builds the example that reads a stream, nor the live test of the channels.
+  websocket-connector:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install the stable Rust toolchain
+        run: rustup toolchain install stable --profile minimal --component clippy --no-self-update && rustup default stable
+      - run: cargo clippy --all-features --features hfat-core/ws-tungstenite --all-targets -- -D warnings
 
   # Any crate of a program can switch on the feature `arbitrary_precision` of serde_json for all the
   # others, and serde_json then hands a number that is not a 64-bit integer to a reader in another
